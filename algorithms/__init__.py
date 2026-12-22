@@ -16,6 +16,7 @@ _ALGORITHM_METADATA = {
     "SwiftF0": ("swiftf0", "SwiftF0PitchAlgorithm"),
     "SPICE": ("spice", "SPICEPitchAlgorithm"),
     "RMVPE": ("rmvpe", "RMVPEPitchAlgorithm"),
+    "HSVC_Hybrid": ("hsvc_hybrid", "HSVCHybridPitchAlgorithm"),
     "DIO": ("dio", "DIOPitchAlgorithm"),
     "Harvest": ("harvest", "HarvestPitchAlgorithm"),
     "HarmoF0": ("harmof0", "HarmoF0PitchAlgorithm"),
