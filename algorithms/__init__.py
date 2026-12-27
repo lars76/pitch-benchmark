@@ -22,6 +22,8 @@ _ALGORITHM_METADATA = {
     "PESTO": ("pesto", "PESTOPitchAlgorithm"),
     "FCPE": ("fcpe", "FCPEPitchAlgorithm"),
     "SHS": ("shs", "SHSPitchAlgorithm"),
+    "HSPE": ("hspe", "HSPEPitchAlgorithm"),
+    "HSPE-Fast": ("hspe", "HSPEFastPitchAlgorithm"),
 }
 
 _NO_EXTRA_MODULES = frozenset({"pyin", "rmvpe", "harmof0"})

@@ -34,6 +34,7 @@ pesto      = ["pesto-pitch"]
 fcpe       = ["torchfcpe"]
 dio        = ["pyworld"]
 harvest    = ["pyworld"]
+hspe       = ["hspe>=1.0.0"]
 
 [tool.uv]
 package = false
