@@ -70,6 +70,26 @@ To benchmark only some of the trackers, install just their extras:
 uv sync --extra crepe --extra praat  # add trackers one --extra at a time
 ```
 
+## Smoke test a tracker
+
+To check a new wrapper before downloading the corpora, generate two synthetic
+clips and run a single cell. Substitute your tracker's extra and registry name
+for `praat` and `Praat`. Only the generator uses the optional `music` package.
+
+```bash
+uv run --no-project --with 'music>=2.5,<3' python prepare/smoke.py dataset/smoke
+uv run --extra praat python run.py --dataset dataset/smoke --out cells/smoke --algorithms Praat --workers 1
+```
+
+Look for `1 ok, 0 failed` and check that both entries in `results.crashed` in
+`cells/smoke/Smoke/identity/Praat.json` are false. A cell can finish with one
+failed clip. Use a fresh output directory to rerun a tracker, since cells resume.
+
+The first clip glides with vibrato and the second jumps between four pitches.
+Both have silence at each end. Labels sample the synthesis path every 16 ms.
+This split only exercises the identity panel. Keep it separate from report
+inputs and use the full dataset below for comparisons.
+
 ## Run
 
 Download the dataset from [Hugging Face](https://huggingface.co/datasets/lars1234/pitch-benchmark),
