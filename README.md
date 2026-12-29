@@ -1,6 +1,6 @@
 # Pitch Detection Benchmark
 
-This is version 2.1 of the benchmark: 19 monophonic pitch trackers over 10 corpora, with a common prepared dataset. Each clip has nine versions:
+This is version 2.1 of the benchmark: 21 monophonic pitch trackers over 10 corpora, with a common prepared dataset. Each clip has nine versions:
 clean audio and eight combinations of background sound, reverberation and microphone filtering.
 [BENCHMARK.md](BENCHMARK.md) contains the full report.
 
@@ -8,31 +8,32 @@ clean audio and eight combinations of background sound, reverberation and microp
 
 | Tracker | Score: pitch F1@50c ↑ [95% CI] | Speed (× real time, one core) ↑ | Beats ↑ | Loses to ↓ | Undetermined |
 |---|---:|---:|---:|---:|---:|
-| SwiftF0 | **0.781** [0.768, 0.795] | 179.6 ± 6.7 | **16** | **0** | 1 |
-| RMVPE | 0.768 [0.752, 0.783] | 13.6 ± 0.8 | **16** | **0** | 1 |
-| FCPE | 0.728 [0.712, 0.742] | 27.8 ± 3.2 | 15 | 2 | 0 |
-| TorchCREPE | 0.691 [0.673, 0.706] | 0.4 ± 0.0 | 12 | 3 | 2 |
-| CREPE | 0.689 [0.672, 0.704] | 0.4 ± 0.0 | 12 | 3 | 2 |
-| PESTO | 0.680 [0.663, 0.697] | 20.0 ± 0.1 | 12 | 3 | 2 |
-| SHS | 0.657 [0.640, 0.672] | 1080.3 ± 9.1 | 10 | 6 | 1 |
-| Praat | 0.651 [0.634, 0.667] | 525.3 ± 17.9 | 8 | 6 | 3 |
-| RAPT | 0.640 [0.621, 0.655] | **1276.6** ± 14.8 | 8 | 7 | 2 |
-| HarmoF0 | 0.639 [0.622, 0.653] | 4.1 ± 0.1 | 8 | 7 | 2 |
-| SWIPE | 0.610 [0.589, 0.624] | 50.3 ± 0.2 | 5 | 10 | 2 |
-| SPICE | 0.602 [0.582, 0.619] | 86.2 ± 2.7 | 5 | 10 | 2 |
-| Harvest | 0.600 [0.584, 0.614] | 18.4 ± 0.4 | 5 | 10 | 2 |
-| YAAPT | 0.560 [0.539, 0.580] | 50.5 ± 0.4 | 1 | 13 | 3 |
-| PENN | 0.560 [0.539, 0.579] | 4.7 ± 0.1 | 1 | 13 | 3 |
-| DIO | 0.560 [0.541, 0.577] | 211.9 ± 11.5 | 1 | 13 | 3 |
-| BasicPitch | 0.557 [0.539, 0.573] | 59.7 ± 0.7 | 1 | 13 | 3 |
-| pYIN | 0.506 [0.482, 0.525] | 9.6 ± 0.6 | 0 | 17 | 0 |
+| HSPE | **0.825** [0.811, 0.837] | 51.2 ± 1.1 | **19** | **0** | 0 |
+| HSPE-Fast | 0.812 [0.798, 0.824] | 195.8 ± 9.0 | 18 | 1 | 0 |
+| SwiftF0 | 0.781 [0.768, 0.795] | 179.6 ± 6.7 | 16 | 2 | 1 |
+| RMVPE | 0.768 [0.752, 0.783] | 13.6 ± 0.8 | 16 | 2 | 1 |
+| FCPE | 0.728 [0.712, 0.742] | 27.8 ± 3.2 | 15 | 4 | 0 |
+| TorchCREPE | 0.691 [0.673, 0.706] | 0.4 ± 0.0 | 12 | 5 | 2 |
+| CREPE | 0.689 [0.672, 0.704] | 0.4 ± 0.0 | 12 | 5 | 2 |
+| PESTO | 0.680 [0.663, 0.697] | 20.0 ± 0.1 | 12 | 5 | 2 |
+| SHS | 0.657 [0.640, 0.672] | 1080.3 ± 9.1 | 10 | 8 | 1 |
+| Praat | 0.651 [0.634, 0.667] | 525.3 ± 17.9 | 8 | 8 | 3 |
+| RAPT | 0.640 [0.621, 0.655] | **1276.6** ± 14.8 | 8 | 9 | 2 |
+| HarmoF0 | 0.639 [0.622, 0.653] | 4.1 ± 0.1 | 8 | 9 | 2 |
+| SWIPE | 0.610 [0.589, 0.624] | 50.3 ± 0.2 | 5 | 12 | 2 |
+| SPICE | 0.602 [0.582, 0.619] | 86.2 ± 2.7 | 5 | 12 | 2 |
+| Harvest | 0.600 [0.584, 0.614] | 18.4 ± 0.4 | 5 | 12 | 2 |
+| YAAPT | 0.560 [0.539, 0.580] | 50.5 ± 0.4 | 1 | 15 | 3 |
+| PENN | 0.560 [0.539, 0.579] | 4.7 ± 0.1 | 1 | 15 | 3 |
+| DIO | 0.560 [0.541, 0.577] | 211.9 ± 11.5 | 1 | 15 | 3 |
+| BasicPitch | 0.557 [0.539, 0.573] | 59.7 ± 0.7 | 1 | 15 | 3 |
+| pYIN | 0.506 [0.482, 0.525] | 9.6 ± 0.6 | 0 | 19 | 0 |
 | REAPER (crashed)[^reaper] | - | - | - | - | - |
 
 [^reaper]: REAPER has incomplete accuracy results and is unranked. Its speed is measured separately.
 
 ↑ Higher is better. ↓ Lower is better. Bold marks the best displayed value in each metric
-column, including ties. SwiftF0 has the highest score. Its difference to RMVPE is not
-statistically resolved.
+column, including ties. HSPE has the highest score and beats every other ranked tracker.
 
 Every tracker's output is resampled onto one 16 ms frame grid, then scored frame by frame:
 
@@ -91,7 +92,7 @@ Point `--dataset` at the extracted `eval/` directory:
 
 ```bash
 nohup uv run python run.py --dataset dataset/eval --out cells --workers 8 \
-      > run.log 2>&1 &                        # the matrix: 9 panels x 10 corpora x 19 trackers
+      > run.log 2>&1 &                        # the matrix: 9 panels x 10 corpora x 21 trackers
 tail -f run.log                               # the last line reads "=== done" when the matrix is complete
 
 uv run python speed.py --out cells            # speed, afterwards, on an otherwise idle machine
@@ -104,7 +105,7 @@ whose file exists is skipped, so delete `cells/` to start over. The leaderboard 
 copied from the report.
 
 Each tracker, corpus and condition runs in a separate process with the thread-limit environment
-variables set to one. Set `--workers` to the number of physical CPU cores. The 19 trackers took
+variables set to one. Set `--workers` to the number of physical CPU cores. The 19 trackers of 2.1.0 took
 around 8 hours at `--workers 8` on an 8-core Ryzen 9 8945HS. `nohup` keeps the run active after
 the terminal closes. Run the speed measurements afterwards on an otherwise idle machine.
 

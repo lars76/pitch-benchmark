@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = "==3.10.*"
 resolution-markers = [
     "platform_machine == 'arm64' and sys_platform == 'darwin'",
@@ -423,6 +423,22 @@ sdist = { url = "https://files.pythonhosted.org/packages/bb/77/89cdfbfaa2beb51f8
 wheels = [
     { url = "https://files.pythonhosted.org/packages/47/d6/f51e31d26c779428b43fdf1af4e5b7be8c1019d660446fb5799c11f1262a/hmmlearn-0.3.3-cp310-cp310-macosx_10_9_universal2.whl", hash = "sha256:06abdc7f1905c1c10132e62d4e9d6bdf88bf17d267cae68b6ad834b0c2efef0b", size = 195610, upload-time = "2024-10-31T09:03:22.594Z" },
     { url = "https://files.pythonhosted.org/packages/68/bd/84b3a4334972cd61e0ad055a4082185ba17c4dd07a1a001b2fd6402849ee/hmmlearn-0.3.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:e6a807f79b5ecaaf57e899d0b876f76ac029026c4d9b2b2ba8c277205905e0f3", size = 164640, upload-time = "2024-10-31T09:03:27.842Z" },
+]
+
+[[package]]
+name = "hspe"
+version = "1.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "huggingface-hub" },
+    { name = "numpy" },
+    { name = "onnxruntime" },
+    { name = "soundfile" },
+    { name = "soxr" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/28/e9/b157200d9132fc91145bd87fdad87a22e6775122bf12ed60c2b551ccd24d/hspe-1.1.0.tar.gz", hash = "sha256:e7871bb2eb634fe744116400a7680ee5321ec009184e3651b80f4f44d4cd7d23", size = 75266, upload-time = "2026-12-28T21:58:47.151Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/54/9f/1c0bf46591ac319c63b12dd9334d9c8af4cdb2d7e0dd55368cb1d6db549a/hspe-1.1.0-py3-none-any.whl", hash = "sha256:e74cf810fc326d677cb799924369b3b9b29fd47b903045a2865932fd1d2e6a10", size = 66250, upload-time = "2026-12-28T21:58:46.253Z" },
 ]
 
 [[package]]
@@ -981,6 +997,9 @@ fcpe = [
 harvest = [
     { name = "pyworld" },
 ]
+hspe = [
+    { name = "hspe" },
+]
 penn = [
     { name = "penn" },
 ]
@@ -1022,6 +1041,7 @@ requires-dist = [
     { name = "basic-pitch", marker = "extra == 'basicpitch'" },
     { name = "crepe", marker = "extra == 'crepe'" },
     { name = "hmmlearn", marker = "extra == 'crepe'" },
+    { name = "hspe", marker = "extra == 'hspe'", specifier = "==1.1.0" },
     { name = "librosa" },
     { name = "numpy" },
     { name = "onnxruntime", marker = "extra == 'basicpitch'" },
@@ -1048,7 +1068,7 @@ requires-dist = [
     { name = "torchfcpe", marker = "extra == 'fcpe'" },
     { name = "tqdm" },
 ]
-provides-extras = ["crepe", "spice", "torchcrepe", "penn", "praat", "shs", "rapt", "reaper", "swipe", "yaapt", "basicpitch", "swiftf0", "pesto", "fcpe", "dio", "harvest"]
+provides-extras = ["crepe", "spice", "torchcrepe", "penn", "praat", "shs", "rapt", "reaper", "swipe", "yaapt", "basicpitch", "swiftf0", "pesto", "fcpe", "dio", "harvest", "hspe"]
 
 [[package]]
 name = "platformdirs"

@@ -6,6 +6,9 @@ previous one. A minor version re-runs trackers or changes how they are measured.
 
 ## [Unreleased]
 
+### Added
+- HSPE and HSPE-Fast with hspe 1.1.0, contributed by Pascal Aznar (#10). HSPE has the highest pitch F1 at 0.825, HSPE-Fast is second at 0.812 and SwiftF0 third at 0.781. The gain over SwiftF0 comes from background sound and reverberation.
+
 ## [2.1.0] - 2026-09-25
 
 ### Changed
