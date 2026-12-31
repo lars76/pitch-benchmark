@@ -6,7 +6,7 @@ from huggingface_hub import hf_hub_download
 
 from .base import ContinuousPitchAlgorithm, resample_audio
 
-MODEL_REVISION = "dd47a73d8737576200d44e0f4722c4bdfda07606"
+MODEL_REVISION = "30de951ed2522771dbd4c6d4de16ce8b8850e49f"
 
 
 class _BaseHSPEPitchAlgorithm(ContinuousPitchAlgorithm):
@@ -15,7 +15,7 @@ class _BaseHSPEPitchAlgorithm(ContinuousPitchAlgorithm):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         threads = 1 if os.environ.get("OMP_NUM_THREADS") == "1" else None
-        weights = hf_hub_download("IAHispano/HSPE", f"v1.1.0/hspe_{self.variant}.onnx", revision=MODEL_REVISION)
+        weights = hf_hub_download("IAHispano/HSPE", f"v2.1.0/hspe_{self.variant}.onnx", revision=MODEL_REVISION)
         self.detector = HSPE(weights, device="cpu", threads=threads)
 
     def _extract_raw_pitch_and_periodicity(self, audio):

@@ -427,7 +427,7 @@ wheels = [
 
 [[package]]
 name = "hspe"
-version = "1.1.0"
+version = "2.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "huggingface-hub" },
@@ -436,9 +436,9 @@ dependencies = [
     { name = "soundfile" },
     { name = "soxr" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/28/e9/b157200d9132fc91145bd87fdad87a22e6775122bf12ed60c2b551ccd24d/hspe-1.1.0.tar.gz", hash = "sha256:e7871bb2eb634fe744116400a7680ee5321ec009184e3651b80f4f44d4cd7d23", size = 75266, upload-time = "2026-12-28T21:58:47.151Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/00/52/8996f774eb867468c23be62b0bb8fe6e8b080996e0bd9bbf04f4bcef0932/hspe-2.1.0.tar.gz", hash = "sha256:34aebea987fc45107f63839147189a6211e0abce6e9e68ce43e05209f1959efb", size = 94575, upload-time = "2026-12-31T08:17:45.898Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/54/9f/1c0bf46591ac319c63b12dd9334d9c8af4cdb2d7e0dd55368cb1d6db549a/hspe-1.1.0-py3-none-any.whl", hash = "sha256:e74cf810fc326d677cb799924369b3b9b29fd47b903045a2865932fd1d2e6a10", size = 66250, upload-time = "2026-12-28T21:58:46.253Z" },
+    { url = "https://files.pythonhosted.org/packages/e4/56/9c61a8fe6f8cbd91ce319bef992b2ebc81b06169020989d73aff2a3777ef/hspe-2.1.0-py3-none-any.whl", hash = "sha256:1e4d5556081f2665197f76e27755bcf8fb967d6d7ed8eab766cd77a8bdae8359", size = 81809, upload-time = "2026-12-31T08:17:44.825Z" },
 ]
 
 [[package]]
@@ -1041,7 +1041,7 @@ requires-dist = [
     { name = "basic-pitch", marker = "extra == 'basicpitch'" },
     { name = "crepe", marker = "extra == 'crepe'" },
     { name = "hmmlearn", marker = "extra == 'crepe'" },
-    { name = "hspe", marker = "extra == 'hspe'", specifier = "==1.1.0" },
+    { name = "hspe", marker = "extra == 'hspe'", specifier = "==2.1.0" },
     { name = "librosa" },
     { name = "numpy" },
     { name = "onnxruntime", marker = "extra == 'basicpitch'" },
