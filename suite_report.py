@@ -1,13 +1,16 @@
 """Generate the v2.5 reports only after accounting for every requested measurement."""
 import argparse
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import diagnostics
-import intervals
 import report
 import score
 from algorithms import list_algorithms
+from run import PIN_VARS
 
 
 def validate_grid(cells, design, names, corpora):
@@ -92,12 +95,47 @@ def markdown(data, ci, context, names, ranked, partial):
     return "\n\n".join(text)+"\n"
 
 
+def rerun(dataset, out, workers, algorithms):
+    """Run each stage in a separate process, keeping timing measurements last."""
+    out.mkdir(parents=True, exist_ok=False)
+    cells, context = out / "cells", out / "long"
+    env = {**os.environ, **dict.fromkeys(PIN_VARS, "1"), "CUDA_VISIBLE_DEVICES": ""}
+    common = ["--dataset", dataset, "--workers", str(workers)]
+    if algorithms:
+        common.extend(["--algorithms", *algorithms])
+
+    def stage(script, *args):
+        subprocess.run([sys.executable, Path(__file__).with_name(script), *args], env=env, check=True)
+
+    stage("run.py", "--out", cells, "--cell-timeout", "7200", *common)
+    stage("context_suite.py", "--out", context, *common)
+    if not algorithms:
+        stage("speed.py", "--out", cells)
+    return cells, context / "summary.json", out / "reports"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for key in ("cells", "dataset", "context", "out"):
-        parser.add_argument("--"+key, required=True, type=Path)
+    parser.add_argument("--dataset", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--rerun", choices=["full", "sample"], help="Run fresh measurements")
+    parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument("--cells", type=Path)
+    parser.add_argument("--context", type=Path)
     parser.add_argument("--algorithms", nargs="+", choices=list_algorithms())
     args = parser.parse_args()
+    if args.rerun:
+        if args.cells or args.context or args.algorithms:
+            parser.error("Use --rerun alone or provide saved measurements")
+        if not (args.dataset / "dataset.json").is_file() or args.workers < 1:
+            parser.error("Provide a prepared evaluation split and positive worker count")
+        if args.out.exists():
+            parser.error("Choose a fresh output directory")
+        if args.rerun == "sample":
+            args.algorithms = ["HSPE", "HSPE-Fast", "SwiftF0", "RMVPE"]
+        args.cells, args.context, args.out = rerun(args.dataset, args.out, args.workers, args.algorithms)
+    elif not args.cells or not args.context:
+        parser.error("Provide --cells and --context or choose --rerun")
     names = args.algorithms or list_algorithms()
     run = score.load_run(args.cells)
     split = json.loads((args.dataset/"dataset.json").read_text())
@@ -131,7 +169,7 @@ def main():
     template = Path(__file__).with_name("BENCHMARK.md").read_text()
     doc = report.render(template, run, cells, official, speeds)
     (out/"BENCHMARK.md").write_text(doc)
-    ci = intervals.bootstrap(idx, official["order"], corpora, design, args.dataset)
+    ci = diagnostics.bootstrap(idx, official["order"], corpora, design, args.dataset)
     score.write_json(out/"intervals.json", ci)
     text = markdown(data, ci, context, names, official["order"], bool(args.algorithms))
     (out/"V2.5.md").write_text(text)
