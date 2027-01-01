@@ -1,6 +1,6 @@
 # Pitch Detection Benchmark
 
-This is version 2.1 of the benchmark: 21 monophonic pitch trackers over 10 corpora, with a common prepared dataset. Each clip has nine versions:
+The v2.1 reference benchmark covers 21 monophonic pitch trackers over 10 corpora, with a common prepared dataset. Each clip has nine versions:
 clean audio and eight combinations of background sound, reverberation and microphone filtering.
 [BENCHMARK.md](BENCHMARK.md) contains the full report.
 
@@ -108,6 +108,34 @@ Each tracker, corpus and condition runs in a separate process with the thread-li
 variables set to one. Set `--workers` to the number of physical CPU cores. The 19 trackers of 2.1.0 took
 around 8 hours at `--workers 8` on an 8-core Ryzen 9 8945HS. `nohup` keeps the run active after
 the terminal closes. Run the speed measurements afterwards on an otherwise idle machine.
+
+## v2.5 diagnostics
+
+The v2.1 ranking still uses F1 at 50 cents. This four-tracker sample uses the same
+calibrated threshold at every tolerance across all ten corpora. HSPE and HSPE-Fast
+use 2.1.0 here and 1.1.0 in the reference table above.
+
+| Tracker | F1@10c | F1@25c | F1@50c | F1@200c | Ending Δ (pp) |
+|---|---:|---:|---:|---:|---:|
+| HSPE | 0.6130 | 0.7668 | 0.8304 | 0.8754 | -1.19 |
+| HSPE-Fast | 0.5752 | 0.7492 | 0.8156 | 0.8575 | -0.32 |
+| SwiftF0 | 0.5219 | 0.7020 | 0.7810 | 0.8286 | 0.00 |
+| RMVPE | 0.5326 | 0.6918 | 0.7680 | 0.8252 | -0.10 |
+
+Ending Δ measures the change in F1 on the same quiet final 20 seconds when only
+the middle of a one-minute input gets 15 dB louder. This test uses default thresholds
+and stays unranked. The report also breaks down errors and compares matched clips
+with and without background interference.
+
+From the prepared split on Linux, use a fresh output directory for each run.
+Replace `full` with `sample` to reproduce the table without the speed tests.
+
+```bash
+uv run --frozen --all-extras python suite_report.py --rerun full --dataset dataset/eval --out results/full
+```
+
+Open `results/full/reports/V2.5.md` for diagnostics and `results/full/reports/BENCHMARK.md`
+for the original scoring method. The checked-in leaderboard stays untouched.
 
 ## Changes
 

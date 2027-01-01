@@ -11,3 +11,7 @@ prepare/output/
 prepare/raw/
 cells/
 dataset/
+/long/
+/results/
+/diagnostics.json
+/long.json
