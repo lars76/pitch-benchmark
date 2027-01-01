@@ -1,6 +1,6 @@
 [project]
 name = "pitch-benchmark"
-version = "2.1.0"
+version = "2.5.0"
 description = "Benchmark for monophonic pitch-detection algorithms."
 readme = "README.md"
 license = "MIT"

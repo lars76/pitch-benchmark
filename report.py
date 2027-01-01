@@ -69,6 +69,12 @@ def main():
     run = score.load_run(args.cells)
     cells = score.load_cells(args.cells)
     res = score.score_all(cells, score.Design(**run["design"]))
+    document = render(document, run, cells, res, score.load_speed_cells(args.cells))
+    Path(args.out).write_text(document)
+    print(f"updated {args.out}")
+
+
+def render(document, run, cells, res, speeds):
     idx = score.index_cells(cells)
     algos, order = res["algos"], res["order"]
     incomplete = res["incomplete"]
@@ -78,7 +84,7 @@ def main():
     panels = list(design.scored)
     effects = design.effects
     speed_cells = {c["metadata"]["algorithm_name"]: c
-                   for c in score.load_speed_cells(args.cells)}
+                   for c in speeds}
 
     corpus_rows = corpora_rows(run, res["datasets"])
     dataset_parts = ["### Sample size\n"]
@@ -247,8 +253,7 @@ def main():
 
     document = splice(document, "dataset-stats", "\n".join(dataset_parts))
     document = splice(document, "report", "\n".join(parts))
-    Path(args.out).write_text(document)
-    print(f"updated {args.out}")
+    return document
 
 
 if __name__ == "__main__":

@@ -1,10 +1,13 @@
-# Pitch Detection Benchmark
+# Pitch Detection Benchmark v2.5 · local proposal
 
-This is version 2.1 of the benchmark: 21 monophonic pitch trackers over 10 corpora, with a common prepared dataset. Each clip has nine versions:
+The proposed v2.5 measures 21 monophonic pitch trackers across 10 corpora using the v2.1 dataset and ranking method. Each clip has nine versions:
 clean audio and eight combinations of background sound, reverberation and microphone filtering.
-[BENCHMARK.md](BENCHMARK.md) contains the full report.
+The new evaluation adds tighter pitch tolerances, paired interference tests,
+a breakdown of lost F1 and a one-minute context test. These measurements are
+reported separately so that the original F1@50 ranking stays comparable.
+The version number is local pending review.
 
-## Results
+## Historical v2.1 reference · before the v2.5 rerun
 
 | Tracker | Score: pitch F1@50c ↑ [95% CI] | Speed (× real time, one core) ↑ | Beats ↑ | Loses to ↓ | Undetermined |
 |---|---:|---:|---:|---:|---:|
@@ -91,23 +94,110 @@ tar -xf dataset/eval.tar -C dataset
 Point `--dataset` at the extracted `eval/` directory:
 
 ```bash
-nohup uv run python run.py --dataset dataset/eval --out cells --workers 8 \
+nohup uv run --frozen --all-extras python run.py --dataset dataset/eval --out cells --workers 8 \
       > run.log 2>&1 &                        # the matrix: 9 panels x 10 corpora x 21 trackers
 tail -f run.log                               # the last line reads "=== done" when the matrix is complete
 
-uv run python speed.py --out cells            # speed, afterwards, on an otherwise idle machine
-uv run python report.py --cells cells --out BENCHMARK.md    # rewrites the tables inside BENCHMARK.md
 ```
 
 `--algorithms SwiftF0 Praat` restricts a run to the trackers named, for example those whose
 extras are installed. `--datasets` and `--panels` restrict it the same way. Runs resume: a cell
-whose file exists is skipped, so delete `cells/` to start over. The leaderboard in this README is
-copied from the report.
+whose file exists is skipped, so delete `cells/` to start over. The table above records historical results.
 
 Each tracker, corpus and condition runs in a separate process with the thread-limit environment
 variables set to one. Set `--workers` to the number of physical CPU cores. The 19 trackers of 2.1.0 took
 around 8 hours at `--workers 8` on an 8-core Ryzen 9 8945HS. `nohup` keeps the run active after
 the terminal closes. Run the speed measurements afterwards on an otherwise idle machine.
+
+## Generate the v2.5 reports
+
+After the matrix run, use this sequence for the complete registry. Use a fresh
+output directory for each dataset, tracker revision or configuration. The
+matrix and context commands reuse files, including failure records. To retry a
+failed measurement after a repair, archive its file before resuming.
+
+```bash
+uv run --frozen --all-extras python context_suite.py --dataset dataset/eval --out long --workers 6
+uv run --frozen --all-extras python speed.py --out cells
+uv run --frozen --all-extras python suite_report.py --dataset dataset/eval --cells cells --context long/summary.json --out results
+```
+
+Open `results/V2.5.md` for the diagnostics and `results/BENCHMARK.md` for
+the original leaderboard. The report checks for every requested cell and
+compares the headline score and calibration against the original scorer.
+The main report retains its 20,000 draws and simultaneous tests.
+`intervals.json` contains exploratory 95% pointwise intervals from 5,000
+paired draws. Within each corpus, resample validation clips to refit the
+threshold and independently resample test clips. Use the same draws for all
+trackers and panels. The heavy-scene analysis resamples just the heavy clips.
+These intervals condition on the observed corpora and do not adjust for
+multiple comparisons. Every resampled F1@50 is checked against the scorer.
+
+### Score diagnostics alone
+
+After the matrix run, reuse its saved counts and the matching dataset metadata:
+
+```bash
+uv run python diagnostics.py --cells cells --dataset dataset/eval --out diagnostics.json
+```
+
+**Pitch tolerance.** What happens when a correct note must be closer than
+half a semitone? The report recomputes pitch F1 at 10, 25, 50 and 200 cents.
+All four columns use one threshold selected on calibration clips at 50 cents.
+Only the hit tolerance changes. Misses and false alarms still count. Each
+corpus and scored condition has equal weight, so F1@50 reproduces the score.
+The existing pitch accuracy table conditions on jointly voiced frames. Tight
+tolerances are sensitive to reference uncertainty and frame alignment.
+
+**Background sound.** How much does adding a scene change performance?
+Within each target-to-background range in `renders.json` (heavy −6 to 2 dB,
+moderate 2 to 8 dB, light 8 to 20 dB), compare the same test clips with the
+scene off and on. Pair the four combinations of room and microphone processing
+separately. Compute F1@50 from summed counts per corpus and condition, then
+average equally over pairs and represented corpora. The change is on minus off.
+The output includes clip counts by corpus. Each range contains different clips,
+so comparisons between ranges also reflect differences in material.
+
+Use the same dataset build as the matrix. Clip IDs and roles alone cannot
+verify the audio. Trackers missing a scored cell are skipped. These descriptive
+point estimates do not change the ranking, thresholds or significance tests.
+
+### Where the score is lost
+
+For each corpus and scored panel, let V count trusted in-range voiced references,
+T count eligible voiced matches, F count false voicing and H count hits within
+50 cents. For D = V + T + F, the deficit to perfect F1 is
+`(V − T)/D + F/D + 2(T − H)/D`. The last term separates errors from 50 to
+under 200 cents, octave errors from 1100 through 1300 cents, and remaining
+errors of 200 cents or more. An empty denominator contributes a full deficit
+in a separate category, following the original scorer. Average over cells
+equally. Values are points lost on the 100-point scale. Changing one kind of
+error can also change the denominator.
+
+### Optional long-audio diagnostic
+
+```sh
+uv run --frozen --all-extras python long_audio.py --dataset dataset/eval --corpus Vocadito --algorithm pYIN --out long.json
+```
+
+This diagnostic makes two 60-second calls at the tracker's default threshold.
+Each uses a fresh tracker and bypasses the outer 20-second splitter. Tracker
+windowing stays enabled. Run one tracker per process to limit memory use.
+
+We assemble 20 seconds from identity-panel test clips in numeric order, trimming
+to whole hops and cycling if needed. The peak is normalized to 0.9. Both inputs
+repeat this excerpt three times. The control plays all three copies at −15 dB.
+The second input plays only the middle copy at 0 dB.
+
+For each section we report pitch and voicing F1, excluding at least 100 ms on
+each side of every join. For the identical outer sections we report the change
+in pitch F1 (second run minus control) and the fraction of voicing decisions
+that changed. A negative change before the louder passage can reveal use of
+future context. A negative change afterwards can reveal sensitivity to history.
+Check both absolute scores too. A tracker that always fails has zero change.
+
+This is a repeated-input diagnostic. It does not measure live latency, replace
+natural long recordings, or affect the leaderboard.
 
 ## Changes
 

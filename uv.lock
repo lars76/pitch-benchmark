@@ -964,7 +964,7 @@ wheels = [
 
 [[package]]
 name = "pitch-benchmark"
-version = "2.1.0"
+version = "2.5.0"
 source = { virtual = "." }
 dependencies = [
     { name = "librosa" },
