@@ -1,13 +1,18 @@
-# Pitch Detection Benchmark v2.5 · local proposal
+# Pitch Detection Benchmark
 
-The proposed v2.5 measures 21 monophonic pitch trackers across 10 corpora using the v2.1 dataset and ranking method. Each clip has nine versions:
+The v2.5 proposal measures 21 monophonic pitch trackers across 10 corpora
+using the v2.1 dataset and ranking method. Each clip has nine versions,
 clean audio and eight combinations of background sound, reverberation and microphone filtering.
 The new evaluation adds tighter pitch tolerances, paired interference tests,
 a breakdown of lost F1 and a one-minute context test. These measurements are
 reported separately so that the original F1@50 ranking stays comparable.
-The version number is local pending review.
+[Run the diagnostics](#generate-the-v25-reports) or read the [v2.1 reference report](BENCHMARK.md).
 
-## Historical v2.1 reference · before the v2.5 rerun
+This branch pins HSPE and HSPE-Fast to 2.1.0 and matching weights. The
+historical table used 1.1.0. Use a fresh output directory to rerun those
+trackers. The diagnostics can also be applied to existing v2.1 counts.
+
+## Historical v2.1 results
 
 | Tracker | Score: pitch F1@50c ↑ [95% CI] | Speed (× real time, one core) ↑ | Beats ↑ | Loses to ↓ | Undetermined |
 |---|---:|---:|---:|---:|---:|
@@ -97,12 +102,11 @@ Point `--dataset` at the extracted `eval/` directory:
 nohup uv run --frozen --all-extras python run.py --dataset dataset/eval --out cells --workers 8 \
       > run.log 2>&1 &                        # the matrix: 9 panels x 10 corpora x 21 trackers
 tail -f run.log                               # the last line reads "=== done" when the matrix is complete
-
 ```
 
 `--algorithms SwiftF0 Praat` restricts a run to the trackers named, for example those whose
 extras are installed. `--datasets` and `--panels` restrict it the same way. Runs resume: a cell
-whose file exists is skipped, so delete `cells/` to start over. The table above records historical results.
+whose file exists is skipped. Use a new output directory to start over.
 
 Each tracker, corpus and condition runs in a separate process with the thread-limit environment
 variables set to one. Set `--workers` to the number of physical CPU cores. The 19 trackers of 2.1.0 took
@@ -133,12 +137,19 @@ trackers and panels. The heavy-scene analysis resamples just the heavy clips.
 These intervals condition on the observed corpora and do not adjust for
 multiple comparisons. Every resampled F1@50 is checked against the scorer.
 
+For the original report alone, run
+`uv run --no-sync python report.py --cells cells --out BENCHMARK.md`.
+This replaces its generated sections. The v2.5 command above writes a separate copy.
+
+Run `uv run --no-sync python -m unittest test_diagnostics test_long_audio`
+to check the diagnostics without downloading the evaluation dataset.
+
 ### Score diagnostics alone
 
 After the matrix run, reuse its saved counts and the matching dataset metadata:
 
 ```bash
-uv run python diagnostics.py --cells cells --dataset dataset/eval --out diagnostics.json
+uv run --no-sync python diagnostics.py --cells cells --dataset dataset/eval --out diagnostics.json
 ```
 
 **Pitch tolerance.** What happens when a correct note must be closer than

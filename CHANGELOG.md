@@ -4,8 +4,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 A major version changes the data or the score, so its results are not comparable with the
 previous one. A minor version re-runs trackers or changes how they are measured.
 
-## v2.5 · local proposal
+## v2.5 proposal
 
+- Pin HSPE and HSPE-Fast to 2.1.0 with the matching weights.
 - Add strict pitch F1, paired scene effects, additive score deficits and paired clip intervals.
 - Test long-input sensitivity against a constant-level control with isolated tracker processes.
 - Generate supplementary reports alongside the unchanged v2.1 ranking.
