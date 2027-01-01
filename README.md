@@ -115,6 +115,18 @@ the terminal closes. Run the speed measurements afterwards on an otherwise idle 
 
 ## Generate the v2.5 reports
 
+[See the four-tracker reference run](examples/v2.5/README.md) for measured
+results across all ten corpora, paired intervals and reproducibility details.
+To rerun the full registry from the prepared split on Linux in a fresh directory, use
+
+```bash
+WORKERS=6 bash examples/v2.5/rerun.sh full dataset/eval results/full
+```
+
+This runs accuracy, paired context, single-core speed and reporting in sequence.
+It leaves the checked-in reference tables untouched. To run each stage separately,
+follow the commands below.
+
 After the matrix run, use this sequence for the complete registry. Use a fresh
 output directory for each dataset, tracker revision or configuration. The
 matrix and context commands reuse files, including failure records. To retry a
